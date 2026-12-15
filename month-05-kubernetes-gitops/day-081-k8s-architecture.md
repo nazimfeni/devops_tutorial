@@ -57,7 +57,7 @@ That "someone" is a **container orchestrator**.
 
 ```mermaid
 flowchart TB
-    U["👩‍💻 kubectl / CI / Argo CD"] -- "HTTPS (REST)" --> API
+    U["💻 kubectl / CI / Argo CD"] -- "HTTPS (REST)" --> API
     subgraph CP["🧠 Control plane"]
         API["kube-apiserver<br/>the only front door"]
         ETCD[("etcd<br/>cluster state (key-value)")]

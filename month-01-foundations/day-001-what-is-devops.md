@@ -22,8 +22,9 @@
 
 ```mermaid
 flowchart LR
-    Dev["👨‍💻 Developers<br/>Want: Change & Speed"] -- "Throw code over the wall 🧱" --> Ops["🛠️ Operations<br/>Want: Stability"]
-    Ops -- "Bugs & blame 😠" --> Dev
+    Dev["💻 Developers<br/>Want: change & speed"] -->|"throw code"| Wall{{"🧱 The Wall<br/>(separate teams)"}}
+    Wall -->|"over the wall"| Ops["🔧 Operations<br/>Want: stability"]
+    Ops -.->|"bugs & blame"| Dev
 ```
 
 ## 📖 2. What is DevOps? | DevOps কী?

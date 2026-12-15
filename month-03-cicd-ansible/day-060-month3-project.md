@@ -16,7 +16,7 @@
 
 ```mermaid
 flowchart TB
-    DEV["👩‍💻 git tag v1.5.0"] --> GHA
+    DEV["💻 git tag v1.5.0"] --> GHA
     subgraph GHA["🐙 GitHub Actions"]
         CI["CI: lint, test, scan"] --> IMG["image: build once → GHCR"] --> PRO["promote sha → v1.5.0"]
         PRO --> ANS["▶️ ansible-playbook deploy.yml<br/>-e notes_version=v1.5.0<br/>(environment: production + approval)"]

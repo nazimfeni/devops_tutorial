@@ -71,7 +71,7 @@ Monthly estimate per component (Infracost / AWS calculator), cost controls.
 flowchart TB
     subgraph CTX["C4 Level 1: Context"]
         USER["👤 User"] --> NOTES["📝 Notes platform"]
-        DEVS["👩‍💻 Developers"] --> GH["GitHub (code, CI, GHCR)"]
+        DEVS["💻 Developers"] --> GH["GitHub (code, CI, GHCR)"]
         GH --> NOTES
         NOTES --> AWS["☁️ AWS (EKS, RDS, S3, Secrets Manager)"]
         ONCALL["📟 On-call"] <-- alerts --- NOTES

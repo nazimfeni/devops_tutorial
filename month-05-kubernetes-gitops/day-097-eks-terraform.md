@@ -25,7 +25,7 @@ flowchart TB
     subgraph AWS["☁️ AWS-managed | AWS পরিচালিত"]
         CP["Control plane: API server, etcd, scheduler, controllers<br/>multi-AZ, patched, backed up · $0.10/hour"]
     end
-    subgraph YOU["🧑‍💻 Your VPC | আপনার VPC"]
+    subgraph YOU["💻 Your VPC | আপনার VPC"]
         subgraph PRIV["Private subnets (2 AZs)"]
             N1["EC2 node (managed node group)<br/>pods get VPC IPs (VPC CNI)"]
             N2["EC2 node"]

@@ -23,7 +23,7 @@
 
 ```mermaid
 flowchart TB
-    DEV["👩‍💻 Product developer<br/>'I need a new service'"] --> PORTAL["🏠 Developer portal (Backstage)<br/>catalog · templates · docs · scorecards"]
+    DEV["💻 Product developer<br/>'I need a new service'"] --> PORTAL["🏠 Developer portal (Backstage)<br/>catalog · templates · docs · scorecards"]
     PORTAL --> TPL["📐 Golden-path template<br/>repo + CI + manifests + monitoring + policies"]
     TPL --> GIT["📁 Git (PR)"]
     GIT --> ARGO["🐙 Argo CD / ApplicationSet"]

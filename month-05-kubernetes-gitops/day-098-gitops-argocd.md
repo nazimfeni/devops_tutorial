@@ -34,7 +34,7 @@ flowchart LR
         CI1["CI runner"] -- "kubectl apply<br/>(needs cluster creds!)" --> K1["☸️ cluster"]
     end
     subgraph PULL["✅ Pull-based GitOps"]
-        DEV["👩‍💻 PR merged"] --> APP["📦 notes-stack repo"] --> CI2["CI: test, build, push image"]
+        DEV["💻 PR merged"] --> APP["📦 notes-stack repo"] --> CI2["CI: test, build, push image"]
         CI2 -- "commit new tag" --> GIT["📁 notes-gitops repo"]
         ARGO["🐙 Argo CD (in cluster)"] -- "pull & compare<br/>every ~3 min / webhook" --> GIT
         ARGO -- "apply diff" --> K2["☸️ cluster"]
@@ -185,7 +185,7 @@ git revert --no-edit HEAD && git push         # bring it back | ফিরিয�
 
 ```mermaid
 sequenceDiagram
-    participant Dev as 👩‍💻 Developer
+    participant Dev as 💻 Developer
     participant App as notes-stack (GitHub)
     participant CI as GitHub Actions
     participant Reg as GHCR

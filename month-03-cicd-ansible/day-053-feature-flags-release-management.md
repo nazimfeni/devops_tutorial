@@ -23,7 +23,7 @@
 
 ```mermaid
 flowchart LR
-    D["🚀 Monday: deploy v1.5<br/>(flag OFF, users see nothing new)"] --> I["👩‍💻 Tuesday: ON for internal staff"]
+    D["🚀 Monday: deploy v1.5<br/>(flag OFF, users see nothing new)"] --> I["💻 Tuesday: ON for internal staff"]
     I --> P["🐤 Wednesday: ON for 10% of users"]
     P --> A["🌍 Friday: ON for 100%"]
     P -. "errors ↑" .-> K["🛑 Kill switch: OFF in 1 second<br/>(no redeploy, no rollback)"]

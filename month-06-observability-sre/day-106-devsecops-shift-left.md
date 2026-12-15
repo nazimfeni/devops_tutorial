@@ -77,7 +77,7 @@ flowchart LR
         A --> D[("Postgres")]
         A --> C[("Redis")]
     end
-    DEV["👩‍💻 developer"] -- "② git push" --> GH["GitHub + Actions"]
+    DEV["💻 developer"] -- "② git push" --> GH["GitHub + Actions"]
     GH -- "③ image" --> REG["GHCR"]
     GH -- "④ tag commit" --> GO["notes-gitops"]
     GO --> ARGO["Argo CD"] --> K8S

@@ -174,7 +174,7 @@ Automatic options: **Kustomize `configMapGenerator`** (name hash suffix → new 
 
 ```mermaid
 flowchart LR
-    DEV["👩‍💻 kubeseal<br/>(public key)"] -- "encrypt" --> SS["🔒 SealedSecret YAML<br/>safe to commit ✅"] --> GIT["📁 Git"] --> CL["☸️ cluster"]
+    DEV["💻 kubeseal<br/>(public key)"] -- "encrypt" --> SS["🔒 SealedSecret YAML<br/>safe to commit ✅"] --> GIT["📁 Git"] --> CL["☸️ cluster"]
     CTRL["🔑 sealed-secrets controller<br/>(private key, in-cluster only)"] -- "decrypt" --> SEC["🔐 Secret notes-db"]
     CL --> CTRL
 ```

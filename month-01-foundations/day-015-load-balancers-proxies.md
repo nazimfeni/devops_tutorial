@@ -21,7 +21,7 @@
 ```mermaid
 flowchart LR
     subgraph Forward["Forward proxy: protects CLIENTS"]
-        c1["👤 Employee"] --> fp["🧑‍💼 Corporate proxy"] --> i1["🌐 Internet"]
+        c1["👤 Employee"] --> fp["💼 Corporate proxy"] --> i1["🌐 Internet"]
     end
     subgraph Reverse["Reverse proxy: protects SERVERS"]
         u["👤 Users"] --> rp["🛡️ Nginx / ALB"] --> s1["App 1"]

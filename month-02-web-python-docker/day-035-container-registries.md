@@ -22,7 +22,7 @@
 
 ```mermaid
 flowchart LR
-    Dev["👩‍💻 Developer / CI"] -- "docker build + push" --> R["☁️ Registry"]
+    Dev["💻 Developer / CI"] -- "docker build + push" --> R["☁️ Registry"]
     R -- "docker pull" --> S1["🖥️ Server"]
     R -- "pull" --> K["☸️ Kubernetes"]
     R -- "pull" --> D2["💻 Teammate"]

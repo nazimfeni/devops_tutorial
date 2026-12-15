@@ -50,10 +50,10 @@ git push -u origin feature/x              # Push a new branch | নতুন ব
 
 ```mermaid
 sequenceDiagram
-    participant Dev as 👩‍💻 Developer
+    participant Dev as 💻 Developer
     participant GH as ☁️ GitHub
     participant CI as 🤖 CI (Actions)
-    participant Rev as 👨‍💻 Reviewer
+    participant Rev as 💻 Reviewer
     Dev->>Dev: git switch -c feature/x, commit
     Dev->>GH: git push + open PR
     GH->>CI: Trigger checks (lint, test)
