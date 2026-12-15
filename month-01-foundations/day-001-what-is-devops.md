@@ -36,15 +36,17 @@ flowchart LR
 ## 🔄 3. The DevOps Lifecycle (Infinity Loop) | DevOps লাইফসাইকেল
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph DEV["Dev side / ডেভ অংশ"]
+        direction LR
         P[📝 Plan] --> C[💻 Code] --> B[🔨 Build] --> T[🧪 Test]
     end
     subgraph OPS["Ops side / অপস অংশ"]
+        direction RL
         R[📦 Release] --> D[🚀 Deploy] --> O[⚙️ Operate] --> M[📊 Monitor]
     end
-    T --> R
-    M -- "Feedback / ফিডব্যাক" --> P
+    DEV -->|"ship / রিলিজ"| OPS
+    OPS -->|"feedback / ফিডব্যাক"| DEV
 ```
 
 | Stage | English | বাংলা | Example Tools |
