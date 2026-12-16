@@ -20,17 +20,131 @@
 
 **বাংলা:** Linux একাধিক ইউজার সমর্থন করে। প্রতিটি ফাইল ও প্রসেস একজন **ইউজার** ও একটি **গ্রুপ**-এর মালিকানাধীন। **root** হলো সুপারইউজার — সব করতে পারে। সাধারণ ইউজাররা `sudo` দিয়ে সাময়িকভাবে অ্যাডমিন কমান্ড চালায়।
 
+### 🏢 1.1 A simple analogy: an office building | সহজ উদাহরণ: একটি অফিস ভবন
+
+**English:** Think of a Linux server as an office building:
+- A **user** is one employee with their own ID card. Each user has a name, a number (**UID**), a password and a private room (**home directory**, e.g. `/home/alice`).
+- A **group** is a department, such as "DevOps" or "Finance". Instead of giving access to each employee one by one, you give access to the department, and everyone in it gets that access.
+- **root** is the building owner, with a master key that opens every door.
+- **sudo** is like borrowing the master key for one task. It's logged, and you give it back right away.
+
+**বাংলা:** একটি Linux সার্ভারকে একটি অফিস ভবন হিসেবে ভাবুন:
+- **ইউজার** = একজন কর্মী, যার নিজের আইডি কার্ড আছে। প্রত্যেক ইউজারের একটি নাম, একটি নম্বর (**UID**), পাসওয়ার্ড এবং নিজের রুম (**হোম ডিরেক্টরি**, যেমন `/home/alice`) থাকে।
+- **গ্রুপ** = একটি বিভাগ, যেমন "DevOps" বা "Finance"। প্রত্যেক কর্মীকে আলাদাভাবে অনুমতি না দিয়ে পুরো বিভাগকে অনুমতি দেওয়া হয়। বিভাগের সবাই সেই অনুমতি পায়।
+- **root** = ভবনের মালিক, যার কাছে সব দরজার মাস্টার চাবি আছে।
+- **sudo** = একটি কাজের জন্য মাস্টার চাবি ধার নেওয়া। এটি লগে রেকর্ড থাকে এবং কাজ শেষে চাবি ফেরত যায়।
+
+### 🔢 1.2 Three kinds of users | তিন ধরনের ইউজার
+
+**English:** Linux identifies users by **number (UID)**, not by name. The name is just a label for humans.
+**বাংলা:** Linux ইউজারকে **নম্বর (UID)** দিয়ে চেনে, নাম দিয়ে নয়। নামটা শুধু মানুষের সুবিধার জন্য।
+
+| Type | UID | Example | Purpose (EN) | উদ্দেশ্য (বাংলা) |
+|------|-----|---------|--------------|-----------------|
+| **root** (superuser) | `0` | `root` | Full control of the system | পুরো সিস্টেমের পূর্ণ নিয়ন্ত্রণ |
+| **System users** | `1–999` | `www-data`, `mysql`, `sshd` | Run services (Nginx, databases). Usually can't log in. | সার্ভিস চালানোর জন্য (Nginx, ডাটাবেস)। সাধারণত লগইন করা যায় না। |
+| **Normal users** | `1000+` | `alice`, `ubuntu`, `devuser` | Real people who log in | যারা আসলে লগইন করে |
+
+> 💡 **Why do services get their own user? | সার্ভিসের আলাদা ইউজার কেন?**
+> If Nginx runs as `www-data` and gets hacked, the attacker only has `www-data`'s limited rights, not root's. This is the **principle of least privilege**, a core DevOps security idea.
+> Nginx যদি `www-data` হিসেবে চলে এবং হ্যাক হয়, হ্যাকার শুধু `www-data`-এর সীমিত অধিকার পাবে, root-এর নয়। একে বলে **ন্যূনতম অধিকারের নীতি (least privilege)**।
+
+### 👥 1.3 Primary group vs secondary groups | প্রাইমারি বনাম সেকেন্ডারি গ্রুপ
+
+**English:**
+- Every user has exactly **one primary group**. When the user creates a file, the file belongs to this group. On Ubuntu, creating user `alice` also creates a primary group named `alice`.
+- A user can also be in **many secondary (supplementary) groups**. These give extra access, for example `sudo` (can run admin commands) or `docker` (can run Docker without sudo).
+
+**বাংলা:**
+- প্রত্যেক ইউজারের ঠিক **একটি প্রাইমারি গ্রুপ** থাকে। ইউজার কোনো ফাইল তৈরি করলে ফাইলটি এই গ্রুপের হয়। Ubuntu-তে `alice` ইউজার তৈরি করলে `alice` নামে একটি প্রাইমারি গ্রুপও তৈরি হয়।
+- একজন ইউজার **একাধিক সেকেন্ডারি গ্রুপে** থাকতে পারে। এগুলো বাড়তি অনুমতি দেয়, যেমন `sudo` (অ্যাডমিন কমান্ড চালাতে পারে) বা `docker` (sudo ছাড়া Docker চালাতে পারে)।
+
+```bash
+$ id alice
+uid=1001(alice) gid=1001(alice) groups=1001(alice),27(sudo),1002(devops)
+#   └─ user ID     └─ primary group    └─ all groups (primary + secondary)
+#      ইউজার আইডি     প্রাইমারি গ্রুপ       সব গ্রুপ (প্রাইমারি + সেকেন্ডারি)
+```
+
+### 📁 1.4 Where Linux stores this information | তথ্য কোথায় থাকে
+
+| File | Contains (EN) | কী থাকে (বাংলা) | Who can read |
+|------|---------------|-----------------|--------------|
+| `/etc/passwd` | One line per user: name, UID, GID, home, shell | প্রতি ইউজারের একটি লাইন: নাম, UID, GID, হোম, শেল | Everyone |
+| `/etc/group` | One line per group, with its members | প্রতি গ্রুপের একটি লাইন, সদস্যসহ | Everyone |
+| `/etc/shadow` | Encrypted (hashed) passwords | এনক্রিপ্টেড (হ্যাশ করা) পাসওয়ার্ড | root only |
+
+```bash
+$ grep alice /etc/passwd
+alice:x:1001:1001:Alice:/home/alice:/bin/bash
+# name : x(password is in /etc/shadow) : UID : GID : comment : home : shell
+# নাম  : x(পাসওয়ার্ড shadow ফাইলে)      : UID : GID : মন্তব্য : হোম : শেল
+
+$ grep devops /etc/group
+devops:x:1002:alice,devuser
+# group name : x : GID : members | গ্রুপের নাম : x : GID : সদস্যরা
+```
+
+> ⚠️ Don't edit these files by hand. Use the commands below (`useradd`, `usermod`, `groupadd`). A typo in `/etc/passwd` can lock everyone out.
+> এই ফাইলগুলো হাতে এডিট করবেন না। নিচের কমান্ডগুলো ব্যবহার করুন। `/etc/passwd`-এ ভুল হলে কেউই লগইন করতে পারবে না।
+
+### 🔑 1.5 root, sudo and su | root, sudo ও su
+
+| Command | What it does (EN) | কী করে (বাংলা) |
+|---------|-------------------|----------------|
+| `sudo <command>` | Runs **one** command as root. Asks for **your own** password. Only works if you're in the `sudo` group (Ubuntu) or `wheel` group (RHEL). | **একটি** কমান্ড root হিসেবে চালায়। **আপনার নিজের** পাসওয়ার্ড চায়। শুধু `sudo` (Ubuntu) বা `wheel` (RHEL) গ্রুপে থাকলে কাজ করে। |
+| `su - <user>` | Switches to another user. Asks for **that user's** password. | অন্য ইউজারে চলে যায়। **সেই ইউজারের** পাসওয়ার্ড চায়। |
+| `sudo -i` | Opens a root shell. Type `exit` to leave. | root শেল খোলে। বের হতে `exit` লিখুন। |
+
+> 💡 How to tell who you are: the prompt ends with `$` for a normal user and `#` for root. Avoid staying logged in as root; use `sudo` for each admin command instead.
+> প্রম্পটের শেষে `$` থাকলে সাধারণ ইউজার, `#` থাকলে root। root হিসেবে বসে থাকবেন না; প্রতিটি অ্যাডমিন কমান্ডে `sudo` ব্যবহার করুন।
+
+### 🛠️ 1.6 Commands step by step | ধাপে ধাপে কমান্ড
+
 ```bash
 whoami                          # Current user | বর্তমান ইউজার
 id                              # UID, GID, groups
-sudo useradd -m -s /bin/bash devuser   # Create user with home | ইউজার তৈরি
+sudo useradd -m -s /bin/bash devuser   # Create user | ইউজার তৈরি
+#   -m = create home dir /home/devuser | হোম ডিরেক্টরি তৈরি
+#   -s = login shell | লগইন শেল
 sudo passwd devuser             # Set password | পাসওয়ার্ড সেট
 sudo groupadd devops            # Create group | গ্রুপ তৈরি
 sudo usermod -aG devops devuser # Add user to group | গ্রুপে যোগ
+#   -G = secondary group, -a = APPEND (keep existing groups) | আগের গ্রুপ রেখে যোগ
 groups devuser                  # Show groups | গ্রুপ দেখান
-su - devuser                    # Switch user | ইউজার পরিবর্তন
-sudo userdel -r devuser         # Delete user | ইউজার মুছুন
+su - devuser                    # Switch user (exit to come back) | ইউজার পরিবর্তন
+sudo gpasswd -d devuser devops  # Remove user from group | গ্রুপ থেকে বাদ
+sudo userdel -r devuser         # Delete user + home dir | ইউজার ও হোম মুছুন
+sudo groupdel devops            # Delete group | গ্রুপ মুছুন
 ```
+
+> 💡 On Ubuntu, `sudo adduser devuser` is a friendlier, interactive alternative: it creates the home directory and asks for a password for you.
+> Ubuntu-তে `sudo adduser devuser` সহজ বিকল্প: এটি নিজেই হোম ডিরেক্টরি তৈরি করে পাসওয়ার্ড চায়।
+
+### ⚠️ 1.7 Common beginner mistakes | নতুনদের সাধারণ ভুল
+
+| Mistake | What happens (EN) | কী হয় (বাংলা) | Fix |
+|---------|-------------------|----------------|-----|
+| `usermod -G devops alice` (forgot `-a`) | Alice is **removed from all other secondary groups**, including `sudo`. She may lose admin access! | Alice **অন্য সব সেকেন্ডারি গ্রুপ থেকে বাদ পড়ে**, `sudo` সহ। অ্যাডমিন অধিকার হারাতে পারে! | Always use `-aG` |
+| Added to a group, but `groups` doesn't show it | Group changes apply only to **new login sessions** | গ্রুপ পরিবর্তন শুধু **নতুন লগইনে** কাজ করে | Log out and back in, or run `newgrp devops` |
+| `useradd` without `-m` | User has no home directory | ইউজারের হোম ডিরেক্টরি থাকে না | Use `useradd -m` or `adduser` |
+| Doing everything as root | One wrong command (e.g. `rm -rf`) can destroy the system | একটি ভুল কমান্ডে পুরো সিস্টেম নষ্ট হতে পারে | Use a normal user + `sudo` |
+
+### 🔗 1.8 How this connects to permissions | পারমিশনের সাথে সম্পর্ক
+
+**English:** Every file has **one owner (user)** and **one group**. When you open a file, Linux checks in this order:
+1. Are you the **owner**? Use the owner's permissions.
+2. If not, are you in the file's **group**? Use the group's permissions.
+3. If not, use the **others** permissions.
+
+That's why groups matter: put the whole team in group `devops`, make `devops` the group of the project folder, and everyone on the team gets access. The next section shows how to read and set these permissions.
+
+**বাংলা:** প্রতিটি ফাইলের **একজন মালিক (ইউজার)** ও **একটি গ্রুপ** থাকে। ফাইল খুললে Linux এই ক্রমে দেখে:
+1. আপনি কি **মালিক**? তাহলে মালিকের পারমিশন।
+2. না হলে, আপনি কি ফাইলের **গ্রুপে** আছেন? তাহলে গ্রুপের পারমিশন।
+3. তাও না হলে, **অন্যদের (others)** পারমিশন।
+
+এজন্যই গ্রুপ গুরুত্বপূর্ণ: পুরো টিমকে `devops` গ্রুপে রাখুন, প্রজেক্ট ফোল্ডারের গ্রুপ `devops` করুন, টিমের সবাই অ্যাক্সেস পাবে। পরের অংশে দেখবেন কীভাবে পারমিশন পড়তে ও সেট করতে হয়।
 
 ## 🔐 2. File Permissions | ফাইল পারমিশন
 
