@@ -123,6 +123,30 @@ else
 fi
 ```
 
+**How it works | কীভাবে কাজ করে:**
+
+**Line 2** gets the disk usage of `/` as a plain number. It's a **pipeline** (`|`): each command passes its output to the next. | **লাইন ২** `/`-এর ডিস্ক ব্যবহার একটি সাধারণ সংখ্যা হিসেবে বের করে। এটি একটি **পাইপলাইন** (`|`): প্রতিটি কমান্ড তার আউটপুট পরের কমান্ডকে দেয়।
+
+```text
+df /                     →  Filesystem  1K-blocks  Used     Available  Use%  Mounted on
+                            /dev/sda1   50000000   36000000 14000000   72%   /
+awk 'NR==2 {print $5}'   →  72%     (row 2, column 5 | ২য় লাইন, ৫ম কলাম)
+tr -d '%'                →  72      (delete the % sign | % চিহ্ন মুছে ফেলে)
+USAGE=$( ... )           →  USAGE=72 (save the result in a variable | ফলাফল ভেরিয়েবলে রাখে)
+```
+
+| Part | Meaning (EN) | অর্থ (বাংলা) |
+|------|--------------|--------------|
+| `$( ... )` | Run the command inside and use its output | ভেতরের কমান্ড চালিয়ে তার আউটপুট ব্যবহার করে |
+| `if [ "$USAGE" -gt 80 ]` | If usage is **greater than** 80 | যদি ব্যবহার ৮০-এর **বেশি** হয় |
+| `elif [ ... -gt 60 ]` | Otherwise, if greater than 60 (so 61–80) | না হলে, যদি ৬০-এর বেশি হয় (অর্থাৎ ৬১–৮০) |
+| `else` | Everything else (60 or less) | বাকি সব ক্ষেত্রে (৬০ বা কম) |
+| `${USAGE}` | Insert the variable's value into the text | টেক্সটের মধ্যে ভেরিয়েবলের মান বসায় |
+| `fi` | End of the `if` block (`if` spelled backwards) | `if` ব্লকের শেষ (`if` উল্টো করে লেখা) |
+
+> ⚠️ Spaces matter: write `[ "$USAGE" -gt 80 ]`, not `["$USAGE" -gt 80]`. Bash needs a space after `[` and before `]`. Also, `-gt` works only on whole numbers, which is why we removed the `%` with `tr`.
+> স্পেস গুরুত্বপূর্ণ: `[` এর পরে ও `]` এর আগে স্পেস দিতে হবে। আর `-gt` শুধু পূর্ণসংখ্যার সাথে কাজ করে, তাই `tr` দিয়ে `%` মুছে ফেলা হয়েছে।
+
 | Test | Meaning (EN) | অর্থ (বাংলা) |
 |------|--------------|--------------|
 | `-eq -ne -gt -lt -ge -le` | Number compare | সংখ্যা তুলনা |
