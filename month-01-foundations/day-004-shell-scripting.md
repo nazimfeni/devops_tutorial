@@ -22,16 +22,61 @@
 
 ## 🧱 1. First Script | প্রথম স্ক্রিপ্ট
 
+**Step 1: Create a folder for your scripts and go into it | ধাপ ১: স্ক্রিপ্টের জন্য একটি ফোল্ডার তৈরি করে তার ভেতরে যান**
+
+```bash
+mkdir -p ~/scripts      # Create folder "scripts" in your home directory | হোম ডিরেক্টরিতে "scripts" ফোল্ডার তৈরি
+cd ~/scripts            # Go into the folder | ফোল্ডারের ভেতরে যান
+pwd                     # Check where you are, e.g. /home/alice/scripts | আপনি কোথায় আছেন দেখুন
+```
+
+**Step 2: Create the file `hello.sh` and open it in an editor | ধাপ ২: `hello.sh` ফাইল তৈরি করে এডিটরে খুলুন**
+
+```bash
+nano hello.sh           # Creates the file (if missing) and opens it | ফাইল তৈরি করে খোলে
+```
+
+**Step 3: Type (or paste) these lines into the editor | ধাপ ৩: এডিটরে নিচের লাইনগুলো লিখুন (বা পেস্ট করুন)**
+
 ```bash
 #!/bin/bash
 # hello.sh: my first script | আমার প্রথম স্ক্রিপ্ট
 echo "Hello, DevOps! আজ $(date +%A)"
 ```
 
+**Step 4: Save and exit nano | ধাপ ৪: সেভ করে nano থেকে বের হন**
+
+- Press `Ctrl + O`, then `Enter` to save | সেভ করতে `Ctrl + O`, তারপর `Enter`
+- Press `Ctrl + X` to exit | বের হতে `Ctrl + X`
+
+```bash
+cat hello.sh            # Check the file content | ফাইলের কনটেন্ট দেখুন
+```
+
+> 💡 Don't want to use an editor? This one command creates the same file: | এডিটর ছাড়া এক কমান্ডেও একই ফাইল তৈরি করা যায়:
+> ```bash
+> cat > hello.sh << 'EOF'
+> #!/bin/bash
+> # hello.sh: my first script | আমার প্রথম স্ক্রিপ্ট
+> echo "Hello, DevOps! আজ $(date +%A)"
+> EOF
+> ```
+
+**Step 5: Make it executable and run it | ধাপ ৫: চালানোর অনুমতি দিয়ে রান করুন**
+
 ```bash
 chmod +x hello.sh   # Make executable | চালানোর অনুমতি দিন
 ./hello.sh          # Run | চালান
 ```
+
+Expected output (the day will be today's day) | প্রত্যাশিত আউটপুট (দিনটি আজকের দিন হবে):
+
+```text
+Hello, DevOps! আজ Thursday
+```
+
+> ⚠️ `Permission denied`? You skipped `chmod +x`. `No such file or directory`? Run `cd ~/scripts` first. The `./` means "in this folder", so it's required.
+> `Permission denied` এলে `chmod +x` বাদ পড়েছে। `No such file or directory` এলে আগে `cd ~/scripts` চালান। `./` মানে "এই ফোল্ডারে", তাই এটি দিতেই হবে।
 
 > `#!/bin/bash` is the **shebang**. It tells Linux which interpreter to use. | এটি **shebang** — Linux-কে বলে কোন ইন্টারপ্রেটার ব্যবহার করবে।
 
