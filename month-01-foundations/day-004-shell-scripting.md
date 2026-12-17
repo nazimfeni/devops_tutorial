@@ -41,7 +41,7 @@ nano hello.sh           # Creates the file (if missing) and opens it | ফাই
 ```bash
 #!/bin/bash
 # hello.sh: my first script | আমার প্রথম স্ক্রিপ্ট
-echo "Hello, DevOps! আজ $(date +%A)"
+echo "Hello, DevOps! Today is $(date +%A)"
 ```
 
 **Step 4: Save and exit nano | ধাপ ৪: সেভ করে nano থেকে বের হন**
@@ -58,7 +58,7 @@ cat hello.sh            # Check the file content | ফাইলের কনট�
 > cat > hello.sh << 'EOF'
 > #!/bin/bash
 > # hello.sh: my first script | আমার প্রথম স্ক্রিপ্ট
-> echo "Hello, DevOps! আজ $(date +%A)"
+> echo "Hello, DevOps! Today is $(date +%A)"
 > EOF
 > ```
 
@@ -72,11 +72,14 @@ chmod +x hello.sh   # Make executable | চালানোর অনুমতি
 Expected output (the day will be today's day) | প্রত্যাশিত আউটপুট (দিনটি আজকের দিন হবে):
 
 ```text
-Hello, DevOps! আজ Thursday
+Hello, DevOps! Today is Thursday
 ```
 
 > ⚠️ `Permission denied`? You skipped `chmod +x`. `No such file or directory`? Run `cd ~/scripts` first. The `./` means "in this folder", so it's required.
 > `Permission denied` এলে `chmod +x` বাদ পড়েছে। `No such file or directory` এলে আগে `cd ~/scripts` চালান। `./` মানে "এই ফোল্ডারে", তাই এটি দিতেই হবে।
+
+> 💡 **Why English output? | আউটপুট ইংরেজিতে কেন?** Many terminals (Windows Terminal, WSL, PuTTY, server consoles) can't join Bangla letters correctly, so text like আজ looks broken. Your script isn't wrong; it's the terminal's display. That's why we print English in scripts and keep Bangla in `#` comments. Real servers also print logs in English.
+> অনেক টার্মিনাল বাংলা যুক্তাক্ষর ঠিকভাবে দেখাতে পারে না, তাই "আজ" ভাঙা দেখায়। স্ক্রিপ্টে ভুল নেই, সমস্যা টার্মিনালের ডিসপ্লেতে। তাই স্ক্রিপ্টের আউটপুট ইংরেজিতে রাখি, আর বাংলা রাখি `#` কমেন্টে।
 
 > `#!/bin/bash` is the **shebang**. It tells Linux which interpreter to use. | এটি **shebang** — Linux-কে বলে কোন ইন্টারপ্রেটার ব্যবহার করবে।
 
