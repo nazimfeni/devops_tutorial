@@ -140,6 +140,8 @@ sleep 6 && systemctl status hello       # It came back! | আবার চাল
 
 ## 🛠️ Hands-on Lab 2: systemd Timer (modern cron) | হাতে-কলমে ২: systemd টাইমার
 
+> 📖 New to cron? Read the [Cron & Crontab guide](../topics/linux/cron-crontab.md) first, including when to use cron vs a timer. | cron নতুন হলে আগে এই গাইডটি পড়ুন।
+
 `/etc/systemd/system/cleanup.service`
 ```ini
 [Unit]

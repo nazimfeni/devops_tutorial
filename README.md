@@ -19,6 +19,14 @@
 
 ---
 
+## 📚 Topic Guides | টপিক গাইড
+
+**English:** Want to go deeper on one subject? **[Topic Guides](topics/README.md)** are optional, stand-alone tutorials (for example [Cron & Crontab](topics/linux/cron-crontab.md)). Lessons link to them where the topic comes up.
+
+**বাংলা:** কোনো একটি বিষয় আরও গভীরে শিখতে চান? **[টপিক গাইড](topics/README.md)** হলো ঐচ্ছিক, আলাদা টিউটোরিয়াল (যেমন [ক্রন ও ক্রনট্যাব](topics/linux/cron-crontab.md))। পাঠের যেখানে বিষয়টি আসে, সেখান থেকে লিংক দেওয়া আছে।
+
+---
+
 ## 🗺️ 6-Month Roadmap | ৬ মাসের রোডম্যাপ
 
 ```mermaid
@@ -262,6 +270,7 @@ flowchart LR
 devops_tutorial/
 ├── README.md                       # You are here | আপনি এখানে
 ├── GLOSSARY.md                     # DevOps terms EN ↔ BN | শব্দকোষ
+├── topics/                         # Topic guides (deep dives) | টপিক গাইড
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── month-01-foundations/           # Day 001–020
@@ -277,6 +286,7 @@ devops_tutorial/
 ## 📚 Extra Resources | অতিরিক্ত রিসোর্স
 
 - [Glossary / শব্দকোষ](GLOSSARY.md): DevOps terms explained in both languages
+- [Topic Guides / টপিক গাইড](topics/README.md): optional deep dives on single topics
 - [roadmap.sh/devops](https://roadmap.sh/devops)
 
 ## 🤝 Contributing | অবদান

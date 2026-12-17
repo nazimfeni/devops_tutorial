@@ -262,6 +262,8 @@ crontab -e
 * * * * *  command
 ```
 
+> 📖 **Deep dive | বিস্তারিত:** [Cron & Crontab guide](../topics/linux/cron-crontab.md): schedules, logging and why jobs fail. | সময়সূচি, লগিং ও জব কেন ফেইল করে।
+
 ---
 
 ## ✅ Exercises | অনুশীলন
